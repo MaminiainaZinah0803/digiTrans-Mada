@@ -1,0 +1,10 @@
+# Fichiers generes par Maven
+target/
+
+# Fichiers compiles Java
+*.class
+
+# Fichiers de configuration Eclipse
+.classpath
+.project
+.settings/
