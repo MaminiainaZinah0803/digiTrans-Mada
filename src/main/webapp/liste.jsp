@@ -23,6 +23,7 @@
                 <th>Ville Destination</th>
                 <th>Heure</th>
                 <th>Date</th>
+		<th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -42,6 +43,9 @@
                     <td><%= r.getVilleDestination() %></td>
                     <td><%= r.getHeureDepart() %></td>
                     <td><%= r.getDateReservation() %></td>
+		    <td>
+   			 <a href="AfficherModification?id=<%= r.getId() %>">Modifier</a>
+		    </td>
                 </tr>
             <% 
                     } 
