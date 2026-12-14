@@ -3,6 +3,10 @@ import com.zinah.model.Reservation;
 import java.sql.SQLException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.util.List;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.sql.ResultSet;
 public class ReservationDAO{
 	private Connection connection;
 	public ReservationDAO(Connection connection){
@@ -24,5 +28,26 @@ public class ReservationDAO{
 	}
 
 		
+	}
+	public List<Reservation> listerToutesLesReservations() throws SQLException{
+		List<Reservation> liste = new ArrayList<>();
+		String sql = "SELECT * FROM reservations";
+		try(PreparedStatement pstmt = connection.prepareStatement(sql);
+			ResultSet rs = pstmt.executeQuery()){
+			while(rs.next()){
+				Reservation res = new Reservation(
+					rs.getString("nom"),
+					rs.getString("prenom"),
+					rs.getInt("effectif"),
+					rs.getString("ville_depart"),
+					rs.getString("ville_destination"),
+					rs.getString("heure_depart"),
+					rs.getObject("date_reservation", LocalDate.class)
+				);
+				res.setId(rs.getInt("id"));
+				liste.add(res);
+			}
+		}
+		return liste;
 	}
 }
