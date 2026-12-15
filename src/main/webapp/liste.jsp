@@ -46,6 +46,12 @@
 		    <td>
    			 <a href="AfficherModification?id=<%= r.getId() %>">Modifier</a>
 		    </td>
+		    <td>
+   		        <a href="AfficherModification?id=<%= r.getId() %>">Modifier</a> | 
+    			<a href="SupprimerReservation?id=<%= r.getId() %>" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette réservation ? Cette action est irréversible.');">
+        		<span style="color: red;">Supprimer</span>
+    			</a>
+		    </td>
                 </tr>
             <% 
                     } 

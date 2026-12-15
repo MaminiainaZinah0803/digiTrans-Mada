@@ -89,4 +89,11 @@ public class ReservationDAO {
         }
         return null;
     }
+        public void supprimer(int id) throws SQLException {
+        String sql = "DELETE FROM reservations WHERE id = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+        }
+    }
 }
