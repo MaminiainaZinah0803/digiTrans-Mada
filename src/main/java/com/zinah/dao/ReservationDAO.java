@@ -69,7 +69,7 @@ public class ReservationDAO {
         }
     }
 
-    public Reservation trouverParId(int id) throws SQLException {
+        public Reservation trouverParId(int id) throws SQLException {
         String sql = "SELECT * FROM reservations WHERE id = ?";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setInt(1, id);
@@ -85,6 +85,9 @@ public class ReservationDAO {
                         rs.getObject("date_reservation", LocalDate.class)
                     );
                     res.setId(rs.getInt("id"));
+                    res.setVoitureId(rs.getObject("voiture_id") != null ? rs.getInt("voiture_id") : null);
+                    res.setPrixTotal(rs.getObject("prix_total") != null ? rs.getInt("prix_total") : null);
+                    
                     return res;
                 }
             }
@@ -134,5 +137,19 @@ public class ReservationDAO {
             }
         }
         return liste;
+    }
+    
+    public int getPlacesOccupees(int trajetId, String heureDepart) throws SQLException {
+        String sql = "SELECT COALESCE(SUM(effectif), 0) as total FROM reservations WHERE trajet_id = ? AND heure_depart = ?";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setInt(1, trajetId);
+            pstmt.setString(2, heureDepart);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("total");
+                }
+            }
+        }
+        return 0;
     }
 }

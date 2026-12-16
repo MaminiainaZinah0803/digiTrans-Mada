@@ -76,26 +76,7 @@
             Prix total : <span id="prix-total">0</span> Ariary
         </div>
 
-        <!-- Sélection de la voiture -->
-        <div class="form-group">
-            <label>Choisissez votre voiture :</label>
-            <select name="voiture_id" required>
-                <option value="">-- Sélectionnez une voiture --</option>
-                <% 
-                    List<Voiture> voitures = (List<Voiture>) request.getAttribute("voitures");
-                    if (voitures != null) {
-                        for (Voiture v : voitures) {
-                %>
-                    <option value="<%= v.getId() %>">
-                        Voiture n°<%= v.getNumero() %> (<%= v.getCapacite() %> places)
-                    </option>
-                <% 
-                        }
-                    }
-                %>
-            </select>
-        </div>
-
+  
         <!-- Heure de départ -->
         <div class="form-group">
             <label>Heure de départ :</label>

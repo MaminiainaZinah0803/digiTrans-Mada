@@ -113,7 +113,7 @@
                 </div>
                 <div class="detail-row">
                     <span class="label">Voiture :</span>
-                    <span class="value">N°<%= r.getVoitureId() %></span>
+                    <span class="value">N°<%= request.getAttribute("numeroVoiture") %></span>
                 </div>
                 <div class="detail-row">
                     <span class="label">Heure de départ :</span>
