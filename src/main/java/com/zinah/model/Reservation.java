@@ -10,6 +10,9 @@ public class Reservation{
 	private String villeDestination;
 	private String heureDepart;
 	private LocalDate dateReservation;
+	 private Integer trajetId;
+    	private Integer voitureId;
+    	private Integer prixTotal;
 	public Reservation(){
 	}
 	public Reservation(String nom, String prenom, int effectif, String villeDepart, String villeDestination, String heureDepart, LocalDate dateReservation){
@@ -70,4 +73,27 @@ public class Reservation{
 	public void setDateReservation(LocalDate dateReservation){
 		this.dateReservation = dateReservation;
 	}
+	    public Integer getTrajetId() {
+        return trajetId;
+    	}
+
+   	 public void setTrajetId(Integer trajetId) {
+        this.trajetId = trajetId;
+    	}
+
+   	 public Integer getVoitureId() {
+        return voitureId;
+    	}
+
+    	public void setVoitureId(Integer voitureId) {
+        this.voitureId = voitureId;
+    	}
+
+    	public Integer getPrixTotal() {
+        return prixTotal;
+    	}
+
+    	public void setPrixTotal(Integer prixTotal) {
+        this.prixTotal = prixTotal;
+    	}
 }

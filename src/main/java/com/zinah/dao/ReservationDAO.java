@@ -8,6 +8,8 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import com.zinah.model.Trajet;
+import com.zinah.model.Voiture;
 
 public class ReservationDAO {
     private Connection connection;
@@ -95,5 +97,42 @@ public class ReservationDAO {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
         }
+    }
+       
+    public List<Trajet> listerTousLesTrajets() throws SQLException {
+        List<Trajet> liste = new ArrayList<>();
+        String sql = "SELECT * FROM trajets";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                Trajet trajet = new Trajet(
+                    rs.getInt("id"),
+                    rs.getString("ville_depart"),
+                    rs.getString("ville_destination"),
+                    rs.getInt("prix"),
+                    rs.getString("duree")
+                );
+                liste.add(trajet);
+            }
+        }
+        return liste;
+    }
+
+    
+    public List<Voiture> listerToutesLesVoitures() throws SQLException {
+        List<Voiture> liste = new ArrayList<>();
+        String sql = "SELECT * FROM voitures";
+        try (PreparedStatement pstmt = connection.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                Voiture voiture = new Voiture(
+                    rs.getInt("id"),
+                    rs.getInt("numero"),
+                    rs.getInt("capacite")
+                );
+                liste.add(voiture);
+            }
+        }
+        return liste;
     }
 }
